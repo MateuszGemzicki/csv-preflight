@@ -1,0 +1,19 @@
+{
+  "name": "csv-preflight",
+  "version": "0.1.0",
+  "description": "Check a Shopify product CSV against Shopify's import rules before you import it. Library, CLI and GitHub Action. Runs locally.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "bin": { "csv-preflight": "bin/csv-preflight.js" },
+  "files": ["src", "bin", "action.yml", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "keywords": ["shopify", "csv", "import", "validator", "lint", "product-csv", "ecommerce", "github-action"],
+  "homepage": "https://csvpreflight.its01.com/?utm_source=github&utm_medium=readme",
+  "repository": { "type": "git", "url": "git+https://github.com/MateuszGemzicki/csv-preflight.git" },
+  "bugs": { "url": "https://github.com/MateuszGemzicki/csv-preflight/issues" },
+  "license": "MIT",
+  "author": "Mateusz Gemzicki",
+  "engines": { "node": ">=18" },
+  "dependencies": { "fflate": "^0.8.3" }
+}

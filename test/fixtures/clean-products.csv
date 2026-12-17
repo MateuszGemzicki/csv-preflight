@@ -1,0 +1,4 @@
+Title,URL handle,Vendor,Status,SKU,Barcodes,Option1 name,Option1 value,Price,Inventory quantity,Product image URL,Image position
+Canvas Tote,canvas-tote,Northwind,active,TOTE-01,5012345678900,Title,Default Title,19.90,25,https://cdn.example.com/tote.jpg,1
+Linen Shirt,linen-shirt,Northwind,active,SHIRT-S,0012345678905,Size,S,49.00,10,https://cdn.example.com/shirt.jpg,1
+Linen Shirt,linen-shirt,Northwind,active,SHIRT-M,0012345678912,Size,M,49.00,12,,

@@ -1,0 +1,16 @@
+name: CSV Preflight
+description: Check Shopify product CSV files against Shopify's import rules. Files are read on the runner and never uploaded.
+branding: { icon: check-circle, color: green }
+inputs:
+  files: { description: 'Files to check, separated by spaces (globs allowed)', required: true }
+  fail-on: { description: 'critical, warning or never', default: critical }
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: 22 }
+    - run: npm ci --omit=dev --prefix "$GITHUB_ACTION_PATH" --silent
+      shell: bash
+    - run: node "$GITHUB_ACTION_PATH/bin/csv-preflight.js" $FILES --fail-on "$FAIL_ON"
+      shell: bash
+      env: { FILES: '${{ inputs.files }}', FAIL_ON: '${{ inputs.fail-on }}' }
