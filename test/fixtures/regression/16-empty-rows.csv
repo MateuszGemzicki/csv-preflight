@@ -1,0 +1,9 @@
+Title,URL handle,Vendor,Status,SKU,Option1 name,Option1 value,Price,Inventory quantity
+Canvas Tote,canvas-tote,Northwind,active,TOTE-01,Title,Default Title,19.90,25
+,,,,,,,,
+Linen Shirt,linen-shirt,Northwind,active,SHIRT-S,Size,S,49.00,10
+Linen Shirt,linen-shirt,Northwind,active,SHIRT-M,Size,M,49.00,12
+Ceramic Mug,ceramic-mug,Northwind,draft,MUG-01,Title,Default Title,12.50,40
+
+
+,,,,,,,,

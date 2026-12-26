@@ -30,7 +30,9 @@ export function prepare(rows) {
 }
 
 const SCI = /^[+-]?\d(?:[.,]\d+)?[eE][+-]?\d+$/;
-const DATEISH = [/^\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?$/, /^[A-Za-z]{3}[-/ ]\d{1,2}$/, /^\d{1,2}[-/ ][A-Za-z]{3}(?:[-/ ]\d{2,4})?$/, /^\d{4}-\d{2}-\d{2}(?:[T ].*)?$/];
+// Only real month abbreviations count: "MUG-01" or "LED-3" are ordinary SKUs, "SEP-5" is what Excel makes of a date.
+const MON = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)';
+const DATEISH = [/^\d{1,2}[-/.]\d{1,2}(?:[-/.]\d{2,4})?$/, new RegExp(`^${MON}[-/ ]\\d{1,2}$`, 'i'), new RegExp(`^\\d{1,2}[-/ ]${MON}(?:[-/ ]\\d{2,4})?$`, 'i'), /^\d{4}-\d{2}-\d{2}(?:[T ].*)?$/];
 const BARCODE_LEN = new Set([8, 12, 13, 14]);
 
 const letter = (i) => { let s = ''; for (let n = i + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
@@ -41,6 +43,10 @@ export function diagnose(table) {
   const summary = { kind: meta.kind, encoding: meta.encoding, delimiter: meta.delimiter, lineEndings: meta.lineEndings, bytes: meta.bytes };
   if (meta.error) {
     issues.push(issue(0, '', 'critical', 'unreadable', meta.error));
+    return { summary, issues, prepared: prepare([]), mapping: [] };
+  }
+  if (meta.kind === 'csv' && !rows.some((r) => !blank(r))) {
+    issues.push(issue(0, '', 'critical', 'empty-file', 'The file has no content. There is nothing to import.'));
     return { summary, issues, prepared: prepare([]), mapping: [] };
   }
   const prepared = prepare(rows);
@@ -73,6 +79,7 @@ export function diagnose(table) {
     while (last > 0 && String(r[last - 1] ?? '').trim() === '') last--;
     if (last > width) issues.push(issue(firstRow + i, letter(width), 'warning', 'extra-columns', `The row has data in ${last} columns but the header has ${width}.`, '', r.slice(width).join(' | ')));
   });
+  if (!data.some((r) => !blank(r))) issues.push(issue(0, '', 'warning', 'no-data-rows', 'The file has a header row but no product rows. Importing it changes nothing.'));
   if (empty) issues.push(issue(0, '', 'info', 'empty-rows', `${empty} empty row(s) in the data.`));
   const blankHeaders = headers.map((h, i) => [h, i]).filter(([h, i]) => h === '' && data.some((r) => String(r[i] ?? '').trim() !== ''));
   for (const [, i] of blankHeaders) issues.push(issue(firstRow - 1, letter(i), 'warning', 'blank-header', 'A column has data but no header name.'));
