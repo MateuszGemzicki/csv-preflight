@@ -1,0 +1,5 @@
+Title,URL handle,Status,Price,Compare-at price,Cost per item
+A,a,active,"€4,50",9.99,"1,200.00"
+B,b,active,12.50 USD,"7,99",3
+C,c,active,$19.90,25,2.5
+D,d,active,abc,,
